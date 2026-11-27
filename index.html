@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Cuestionario interactivo de Anatomía del Sistema Renal">
+  <title>Anatomía del Sistema Renal</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">AR</div>
+        <div>
+          <h1>Anatomía del Sistema Renal</h1>
+          <p>Cuestionario interactivo</p>
+        </div>
+      </div>
+      <div id="lblStudent"></div>
+    </header>
+
+    <!-- INICIO -->
+    <section id="homeView" class="card home-card">
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Evaluación anatómica</div>
+          <h2>Explora y evalúa tus conocimientos.</h2>
+          <p>
+            Responde las preguntas sobre riñones, nefrona, uréteres, vejiga,
+            irrigación, drenaje e inervación del sistema urinario.
+          </p>
+
+          <div class="controls">
+            <div class="field">
+              <label for="inputStudent">Nombre del estudiante</label>
+              <input id="inputStudent" type="text" placeholder="Escribe tu nombre">
+            </div>
+
+            <div class="field">
+              <label for="selectTimer">Tiempo por pregunta</label>
+              <select id="selectTimer">
+                <option value="0">Sin límite</option>
+                <option value="30">30 segundos</option>
+                <option value="45">45 segundos</option>
+                <option value="60">60 segundos</option>
+              </select>
+            </div>
+
+            <button id="btnStart" class="primary-btn" type="button">
+              Comenzar evaluación
+            </button>
+          </div>
+        </div>
+
+        <div id="coverVisual" class="visual" aria-label="Imagen de portada"></div>
+      </div>
+    </section>
+
+    <!-- MAESTRA VIRTUAL -->
+    <aside id="virtualTeacher" class="virtual-teacher" aria-live="polite">
+      <div class="teacher-avatar" aria-hidden="true">
+        <svg viewBox="0 0 180 180">
+          <circle cx="90" cy="90" r="86" class="avatar-bg"/>
+          <path d="M42 73 Q90 25 138 73 L132 47 Q90 13 48 47Z" class="hair"/>
+          <circle cx="90" cy="79" r="43" class="face"/>
+          <path d="M58 69 Q68 61 78 69 M102 69 Q112 61 122 69" class="brow"/>
+          <circle cx="70" cy="78" r="5" class="eye"/><circle cx="110" cy="78" r="5" class="eye"/>
+          <path d="M75 98 Q90 111 105 98" class="mouth"/>
+          <path d="M45 145 Q90 112 135 145 L151 171 H29Z" class="body"/>
+          <path d="M62 142 L90 158 L118 142" class="shirt"/>
+          <path d="M90 145 V170" class="tie"/>
+          <circle cx="31" cy="31" r="15" class="shine"/>
+        </svg>
+      </div>
+      <div class="teacher-content">
+        <div class="teacher-name"><span>👩‍🏫 Maestra Virtual</span>
+          <button id="btnTeacherClose" class="teacher-close" type="button">×</button></div>
+        <p id="teacherMessage">¡Hola! Soy tu maestra virtual. Te acompañaré durante la evaluación.</p>
+        <div class="teacher-actions">
+          <button id="btnTeacherSpeak" class="teacher-btn" type="button">🔊 Escuchar</button>
+          <button id="btnTeacherHelp" class="teacher-btn" type="button">💡 Ayuda</button>
+        </div>
+      </div>
+    </aside>
+    <button id="btnTeacherOpen" class="teacher-open hidden" type="button">👩‍🏫</button>
+
+    <!-- CUESTIONARIO -->
+    <section id="quizView" class="card quiz-card hidden">
+      <div class="quiz-head">
+        <div class="quiz-head-row">
+          <div>
+            <div id="qCat" class="q-cat"></div>
+            <div class="progress-row">
+              <span id="lblProgress">1/20</span>
+              <span>Puntaje: <strong id="lblScore">0</strong></span>
+            </div>
+          </div>
+          <div id="lblTimer" class="timer">Libre</div>
+        </div>
+        <div class="progress">
+          <div id="barProgress" class="progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="quiz-body">
+        <div class="question-grid">
+          <div id="qVisual" class="visual"></div>
+
+          <div class="question-copy">
+            <h2 id="qTitle"></h2>
+            <div id="optContainer" class="options"></div>
+            <div id="fbPanel" class="feedback hidden"></div>
+
+            <div class="quiz-actions">
+              <button id="btnNextQ" class="primary-btn hidden" type="button">
+                Siguiente
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section id="resView" class="card result-card hidden">
+      <div class="eyebrow">Resultado final</div>
+      <h2>Evaluación completada</h2>
+      <p id="resMeta"></p>
+
+      <div class="result-summary">
+        <div class="stat">
+          <small>Porcentaje</small>
+          <strong id="resPct">0%</strong>
+        </div>
+        <div class="stat">
+          <small>Respuestas correctas</small>
+          <strong id="resHits">0 / 0</strong>
+        </div>
+        <div class="stat">
+          <small>Calificación</small>
+          <strong id="resGrade">—</strong>
+        </div>
+      </div>
+
+      <div id="wrongBox" class="wrong-list hidden">
+        <h3>Preguntas por reforzar</h3>
+        <div id="wrongItems"></div>
+      </div>
+
+      <div class="result-actions">
+        <button id="btnRetry" class="primary-btn" type="button">Intentar nuevamente</button>
+        <button id="btnBackHome" class="secondary-btn" type="button">Volver al inicio</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
